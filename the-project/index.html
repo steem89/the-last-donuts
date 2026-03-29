@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-121367824-1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'UA-121367824-1', { 'anonymize_ip': true });
+  gtag('config', 'UA-121367824-1');
+</script>
+	<!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<title>The Lost Donuts - The Project</title>
+		  <!--meta tag-->
+  <meta name="title" content="The Lost Donuts - A new online Donuts game">
+  <meta name="description" content="All you need to do is help Goody to collect every donuts. To keep alive, you must ensure that you avoid enemy that appears on the screen. All your friends are playing it - can you beat their high scores?!">
+  <meta name="keywords" content="game, games, webGL, javascript, game development, html5, css3, html, css"/>
+  <meta name="author" content="atipica">
+   <!-- facebook -->
+  <meta property="og:title" content="The Lost Donuts - A new online Donuts game"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:url" content="https://thelostdonuts.com"/>
+  <meta property="og:image" content="https://thelostdonuts.com/opengraph.jpg"/>
+  <meta property="og:description" content="All you need to do is help Goody to collect every donuts. To keep alive, you must ensure that you avoid enemy that appears on the screen. All your friends are playing it - can you beat their high scores?!">
+  <meta property="og:site_name" content="The Lost Donuts - A new online Donuts game">
+  <!-- twitter -->
+<meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="">
+  <meta name="twitter:creator" content="atipica">
+  <meta name="twitter:title" content="The Lost Donuts - A new online Donuts game">
+  <meta name="twitter:description" content="All you need to do is help Goody to collect every donuts. To keep alive, you must ensure that you avoid enemy that appears on the screen. All your friends are playing it - can you beat their high scores?!">
+  <meta name="twitter:image" content="https://thelostdonuts.com/opengraph.jpg">
+
+  <link rel="shortcut icon" href="favicon.png">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.0/css/bootstrap.min.css" integrity="sha384-9gVQ4dYFwwWSjIDZnLEWnxCjeSWFphJiwGPXr1jddIhOegiu1FwO5qRGvFXOdJZ4" crossorigin="anonymous">
+
+	<link href="https://fonts.googleapis.com/css?family=Comfortaa:400,700" rel="stylesheet">
+	<link rel="stylesheet" type="text/css" href="css/normalize.css" />
+	<link rel="stylesheet" type="text/css" href="css/demo.css" />
+	<!-- <link rel="stylesheet" type="text/css" href="css/component.css" /> -->
+	<!--[if IE]>
+		<script src="http://html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+		<![endif]-->
+
+</head>
+
+<body>
+	<svg class="hidden">
+		<defs>
+			<symbol id="icon-arrow" viewBox="0 0 24 24">
+				<title>arrow</title>
+				<polygon points="6.3,12.8 20.9,12.8 20.9,11.2 6.3,11.2 10.2,7.2 9,6 3.1,12 9,18 10.2,16.8 " />
+			</symbol>
+			<!-- <symbol id="icon-drop" viewBox="0 0 24 24">
+				<title>drop</title>
+				<path d="M12,21c-3.6,0-6.6-3-6.6-6.6C5.4,11,10.8,4,11.4,3.2C11.6,3.1,11.8,3,12,3s0.4,0.1,0.6,0.3c0.6,0.8,6.1,7.8,6.1,11.2C18.6,18.1,15.6,21,12,21zM12,4.8c-1.8,2.4-5.2,7.4-5.2,9.6c0,2.9,2.3,5.2,5.2,5.2s5.2-2.3,5.2-5.2C17.2,12.2,13.8,7.3,12,4.8z" />
+				<path d="M12,18.2c-0.4,0-0.7-0.3-0.7-0.7s0.3-0.7,0.7-0.7c1.3,0,2.4-1.1,2.4-2.4c0-0.4,0.3-0.7,0.7-0.7c0.4,0,0.7,0.3,0.7,0.7C15.8,16.5,14.1,18.2,12,18.2z" />
+			</symbol> -->
+			<svg id="icon-drop" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 25 25">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #fedca5;
+      }
+
+      .cls-2 {
+        fill: #fc5cc0;
+      }
+
+      .cls-3 {
+        fill: #40c6c9;
+      }
+
+      .cls-4 {
+        fill: #fff;
+      }
+
+      .cls-5 {
+        fill: #f2de7c;
+      }
+
+      .cls-6 {
+        opacity: 0.17;
+      }
+
+      .cls-7, .cls-9 {
+        fill: #727272;
+      }
+
+      .cls-7, .cls-8 {
+        opacity: 0.7;
+      }
+
+      .cls-9 {
+        opacity: 0.58;
+      }
+    </style>
+  </defs>
+  <title>donuts</title>
+  <g>
+    <path class="cls-1" d="M4.2,3.88a12,12,0,1,0,17,.36A12,12,0,0,0,4.2,3.88Zm11,11.42a3.85,3.85,0,1,1,.12-5.44A3.86,3.86,0,0,1,15.17,15.3Z"/>
+    <path class="cls-2" d="M16,1.06A12.37,12.37,0,0,0,9.67.88a11.31,11.31,0,0,0-5.47,3,12,12,0,0,0,7.21,20.56c2.92.27,6.43-.35,8-3.1a2.71,2.71,0,0,0,.2-2.5c-.41-.8-1.33-1.29-1.6-2.14-.65-2,2-3,1.92-4.89A3.09,3.09,0,0,0,19,10c-.77-.89-1.42-1.67-1.1-2.89.15-.57,1-1.59.68-2.19C18,3.63,16.25,3.19,16,1.7A2.26,2.26,0,0,0,16,1.18S16,1.06,16,1.06Zm-.8,14.24a3.85,3.85,0,1,1,.12-5.44A3.86,3.86,0,0,1,15.17,15.3Z"/>
+    <path class="cls-3" d="M6.48,8.11,5.31,7.48A.39.39,0,0,1,5.16,7h0a.39.39,0,0,1,.52-.16l1.17.63A.39.39,0,0,1,7,8H7A.39.39,0,0,1,6.48,8.11Z"/>
+    <path class="cls-4" d="M8.39,3.45l-.75,1.1a.39.39,0,0,1-.54.1h0A.39.39,0,0,1,7,4.11L7.76,3a.39.39,0,0,1,.54-.1h0A.39.39,0,0,1,8.39,3.45Z"/>
+    <path class="cls-3" d="M12.39,3.26l-1.25.45a.39.39,0,0,1-.49-.23h0A.39.39,0,0,1,10.87,3l1.25-.45a.39.39,0,0,1,.49.23h0A.39.39,0,0,1,12.39,3.26Z"/>
+    <path class="cls-5" d="M15.27,3.17l.61,1.18a.39.39,0,0,1-.17.52h0a.39.39,0,0,1-.52-.17l-.61-1.18A.39.39,0,0,1,14.75,3h0A.39.39,0,0,1,15.27,3.17Z"/>
+    <path class="cls-4" d="M6.13,15.89l-.45-1.25a.39.39,0,0,1,.23-.49h0a.39.39,0,0,1,.49.23l.45,1.25a.39.39,0,0,1-.23.49h0A.39.39,0,0,1,6.13,15.89Z"/>
+    <path class="cls-3" d="M15.27,8.51l-.45-1.25A.39.39,0,0,1,15,6.77h0a.39.39,0,0,1,.49.23L16,8.25a.39.39,0,0,1-.23.49h0A.39.39,0,0,1,15.27,8.51Z"/>
+    <path class="cls-3" d="M17.6,11.61l1.29-.32a.39.39,0,0,1,.47.28h0a.39.39,0,0,1-.28.47l-1.29.32a.39.39,0,0,1-.47-.28h0A.39.39,0,0,1,17.6,11.61Z"/>
+    <path class="cls-5" d="M9.54,7.2,9.09,6a.39.39,0,0,1,.23-.49h0a.39.39,0,0,1,.49.23l.45,1.25a.39.39,0,0,1-.23.49h0A.39.39,0,0,1,9.54,7.2Z"/>
+    <path class="cls-4" d="M13.75,21.21,13.3,20a.39.39,0,0,1,.23-.49h0a.39.39,0,0,1,.49.23l.45,1.25a.39.39,0,0,1-.23.49h0A.39.39,0,0,1,13.75,21.21Z"/>
+    <path class="cls-5" d="M15.53,21.55h1.33a.39.39,0,0,1,.39.39v0a.38.38,0,0,1-.38.38H15.53a.39.39,0,0,1-.39-.39v0A.39.39,0,0,1,15.53,21.55Z" transform="translate(-8.35 33.81) rotate(-79.39)"/>
+    <path class="cls-3" d="M3.25,11.22,2,10.71a.39.39,0,0,1-.21-.5h0a.39.39,0,0,1,.5-.21l1.23.51a.39.39,0,0,1,.21.5h0A.39.39,0,0,1,3.25,11.22Z"/>
+    <path class="cls-3" d="M15.6,18.41l-1.23-.51a.39.39,0,0,1-.21-.5h0a.39.39,0,0,1,.5-.21l1.23.51a.39.39,0,0,1,.21.5h0A.39.39,0,0,1,15.6,18.41Z"/>
+    <path class="cls-5" d="M11.12,19.41l-1.23-.51a.39.39,0,0,1-.21-.5h0a.39.39,0,0,1,.5-.21l1.23.51a.39.39,0,0,1,.21.5h0A.39.39,0,0,1,11.12,19.41Z"/>
+    <path class="cls-3" d="M9.78,21h1.33a.39.39,0,0,1,.39.39v0a.38.38,0,0,1-.38.38H9.78a.39.39,0,0,1-.39-.39v0A.38.38,0,0,1,9.78,21Z" transform="translate(-0.33 0.16) rotate(-0.88)"/>
+    <path class="cls-3" d="M5.43,17.72H6.77a.39.39,0,0,1,.39.39v0a.38.38,0,0,1-.38.38H5.43A.39.39,0,0,1,5,18.1v0A.38.38,0,0,1,5.43,17.72Z" transform="translate(-0.28 0.1) rotate(-0.88)"/>
+    <path class="cls-4" d="M12.53,6.67l-.45-1.25a.39.39,0,0,1,.23-.49h0a.39.39,0,0,1,.49.23l.45,1.25A.39.39,0,0,1,13,6.9h0A.39.39,0,0,1,12.53,6.67Z"/>
+    <path class="cls-3" d="M7.06,11.66l-1.18.61a.39.39,0,0,1-.52-.17h0a.39.39,0,0,1,.17-.52L6.7,11a.39.39,0,0,1,.52.17h0A.39.39,0,0,1,7.06,11.66Z"/>
+    <path class="cls-5" d="M2.22,15.36l-.45-1.25A.39.39,0,0,1,2,13.62H2a.39.39,0,0,1,.49.23l.45,1.25a.39.39,0,0,1-.23.49h0A.39.39,0,0,1,2.22,15.36Z"/>
+    <path class="cls-4" d="M2.73,7.51H4.06a.39.39,0,0,1,.39.39v0a.39.39,0,0,1-.39.39H2.73a.39.39,0,0,1-.39-.39v0A.38.38,0,0,1,2.73,7.51Z" transform="translate(-4.99 9.78) rotate(-79.39)"/>
+    <rect class="cls-4" x="5.99" y="20.41" width="2.1" height="0.77" rx="0.39" ry="0.39" transform="translate(-14.7 23.88) rotate(-79.39)"/>
+    <g class="cls-6">
+      <path class="cls-7" d="M7.77,1.43c4-.91,9.09-.13,12.14,3a12,12,0,0,1-.37,17.06,13.58,13.58,0,0,1-4.87,2.77,12.93,12.93,0,0,0,6-3.1,11.89,11.89,0,0,0,.37-17.06A12.14,12.14,0,0,0,7.77,1.43Z"/>
+    </g>
+    <g class="cls-8">
+      <path class="cls-9" d="M9.37,10.28A3.92,3.92,0,0,1,14.06,9a4.1,4.1,0,0,0-5.37,1,4,4,0,0,0,.88,5.56,4.52,4.52,0,0,0,3.64.72,3.85,3.85,0,0,1-3.84-6Z"/>
+    </g>
+  </g>
+</svg>
+
+
+		</defs>
+	</svg>
+	<main>
+		<header class="codrops-header">
+			<div class="codrops-links">
+				<a class="codrops-icon codrops-icon--prev" href="https://thelostdonuts.com" title="Previous screen home">
+					<svg class="icon icon--arrow">
+						<use xlink:href="#icon-arrow"></use>
+					</svg>
+				</a>
+				<a class="codrops-icon codrops-icon--drop" href="https://thelostdonuts.com/the-game" title="Play game">
+					<svg class="icon icon--drop">
+						<use xlink:href="#icon-drop"></use>
+					</svg>
+				</a>
+			</div>
+			<h1 class="codrops-header__title">About the project</h1>
+
+		</header>
+
+		<div class="container py-4">
+      <div class="row">
+        <div class="col-sm-12">
+          <p class="text">With advancement in technology (especially in games), 3D world is getting more and more popular.
+    The development of 3D for the web has continued apace, and there are some pretty impressive implementations out there; from ‘wow factor’ visuals that act mainly as proof of concept, to thoughtful uses of 3D squarely aimed at crafting a great web experience <br><br>
+
+    In this field, there are many languages, frameworks like Processing or Open Frameworks, but today we are going to talk about experiments carried out using HTML5, CSS, JavaScript, WebGL and libraries like Three.js <br><br>
+
+    In according to our strong affinity to generative art and a good understanding and pleasure about the application of mathematical concepts like particle systems, fluid simulations, perlin noise and 3D shaders, we’ve started experimenting using HTML5, JavaScript and WebGL, with the help of Three.js <br><br>
+
+    The Lost Donuts is a new online game powered by these latest web technologies and programming framework.
+    You can catch items as fast as you can, interact and explore the open world, avoiding obstacles that appears on the screen into 3D space.<br><br></p>
+        </div>
+      </div>
+    </div>
+
+	</main>
+
+<div class="container-fluid">
+      <div class="row">
+        <div class="col-sm-12">
+          <img src="giffona.gif" />
+        </div>
+    </div>
+    </div>
+
+    <main>
+
+  <div class="container py-4">
+    <div class="row">
+      <div class="col-sm-12">
+        <div class="text">
+    <p>This was our first experimental 3D project, and We still have a lot to learn.
+    Anyway, it was an awesome challenge and We had so much fun.<br><br>
+    The project is published on <a href="https://www.behance.net/gallery/66830395/The-Lost-Donuts-Web-Game" target="_blank">Behance</a> and <a href="https://dribbble.com/shots/4746443-The-Lost-Donuts" target="_blank">Dribble</a>.<br><br>
+    The source code is available soon on Github.<br><br>
+    If you're interested in collaborating or in discussing a new project, please <a href="mailto:info@thelostdonuts.com?subject=Hi%20Friend,%20how%20are%20you%20today?">contact us</a> directly.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  </main>
+	<!-- Optional JavaScript -->
+    <!-- jQuery first, then Popper.js, then Bootstrap JS -->
+    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.0/umd/popper.min.js" integrity="sha384-cs/chFZiN24E4KMATLdqdvsezGxaGsi4hLGOzlXwp5UZB1LY//20VyM2taTB4QvJ" crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.0/js/bootstrap.min.js" integrity="sha384-uefMccjFJAIv6A+rW+L4AHf99KvxDjWSu1z9VI8SKNVmz4sk7buKt/6v9KI65qnm" crossorigin="anonymous"></script>
+</body>
+
+</html>
